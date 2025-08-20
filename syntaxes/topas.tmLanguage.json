@@ -5,19 +5,10 @@
 	"uuid": "65752c66-cd2c-4af4-8afd-c4803161a801",
 	"patterns": [
 	  {
-		"include": "#comment"
+		"include": "#include-file"
 	  },
 	  {
-		"name": "meta.declaration.topas",
-		"match": "^\\s*(?i:(includefile))\\s*(=)\\s*[\\./\\w]+",
-		"captures": {
-		  "1": {
-			"name": "keyword.other.topas"
-		  },
-		  "2": {
-			"name": "keyword.operator.topas"
-		  }
-		}
+		"include": "#comment"
 	  },
 	  {
 		"name": "meta.declaration.topas",
@@ -49,13 +40,24 @@
 			"include": "#operator"
 		  }
 		]
-	  },
-	  {
-		"name": "comment.block.topas",
-		"match": ".*"
 	  }
 	],
 	"repository": {
+	  "include-file": {
+		"name": "meta.includefile.topas",
+		"match": "(?i)^\\s*(includeFile)\\s*(=)\\s*([^\\r\\n]+)",
+		"captures": {
+		  "1": {
+			"name": "keyword.other.topas"
+		  },
+		  "2": {
+			"name": "keyword.operator.topas"
+		  },
+		  "3": {
+			"name": "string.unquoted.filename.topas"
+		  }
+		}
+	  },
 	  "comment": {
 		"name": "comment.line.topas",
 		"match": "#.*$"
@@ -75,7 +77,7 @@
 	  },
 	  "parameter": {
 		"name": "variable.parameter.topas",
-		"match": "(?i:(ma|el|is|ge|gr|ph|so|sc|tf|ts|vr|rt)[/\\w]*/)([\\w]+)",
+		"match": "(?i:(ma|el|is|ge|gr|ph|so|sc|tf|ts|vr|rt|ch)[/\\w]*/)([\\w]+)",
 		"captures": {
 		  "1": {
 			"name": "entity.name.section.topas"
@@ -103,4 +105,4 @@
 		"match": "(=| [-+*] )"
 	  }
 	}
-}
+  }
